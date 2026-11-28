@@ -4,6 +4,7 @@ Release changes and migration requirements for Zea TCP Transport, with the newes
 release first. See the [repository README](README.md) for the quick start and
 [application guides](README.md#documentation) for supported APIs and configuration.
 
+- [0.8.8](#088): configurable outbound WebSocket frames and application JSON writers.
 - [0.8.7](#087): Netty, Jackson, logging, caching and test dependency updates.
 - [0.8.6](#086): string framing, secure-random failure and static filesystem offloading.
 - [0.8.5](#085): listener availability, actual worker termination,
@@ -14,6 +15,12 @@ release first. See the [repository README](README.md) for the quick start and
   streaming JSON and migration from 0.8.2.
 - [0.8.2](#082): component injection, authentication defaults, resource budgets
   and migration from 0.8.1.
+
+## 0.8.8
+
+Configure outbound WebSocket application bytes with `web.socket.maximum.outbound.frame.bytes`
+(default 65535). The two-byte TCP limit and four-byte JSON length are unchanged.
+Applications can supply their existing UTF-8 JSON writer when constructing the encoder.
 
 ## 0.8.7
 
